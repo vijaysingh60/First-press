@@ -10,7 +10,9 @@
     "db:push": "drizzle-kit push",
     "ingest": "node --env-file-if-exists=.env.local --import tsx scripts/ingest.ts",
     "seed": "node --env-file-if-exists=.env.local --import tsx scripts/seed.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "drizzle-kit migrate",
+    "vercel-build": "drizzle-kit migrate && next build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

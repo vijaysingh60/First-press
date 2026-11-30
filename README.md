@@ -64,10 +64,14 @@ local `.env.local`).
 
 ## Deploying (Vercel + Turso)
 
-1. Create a Turso database and set `DATABASE_URL` (libsql://…) and `DATABASE_AUTH_TOKEN`, then run
-   `npm run db:push` once with those set.
-2. Set `ADMIN_PASSWORD`, `CRON_SECRET`, `ANTHROPIC_API_KEY` and `NEXT_PUBLIC_SITE_URL` in Vercel.
-3. `vercel.json` schedules `/api/cron/ingest` every 15 minutes (needs a Vercel Pro plan; Hobby allows
+1. Add the Turso integration to the Vercel project (Storage tab). It sets `TURSO_DATABASE_URL` and
+   `TURSO_AUTH_TOKEN`; the app finds them even with a custom prefix. `DATABASE_URL` /
+   `DATABASE_AUTH_TOKEN` work too.
+2. Every deploy runs `npm run vercel-build`, which applies the SQL migrations in `drizzle/` before
+   building, so the tables are created on the first deploy. After changing `src/db/schema.ts`, run
+   `npx drizzle-kit generate` and commit the new migration file.
+3. Set `ADMIN_PASSWORD`, `CRON_SECRET`, `ANTHROPIC_API_KEY` and `NEXT_PUBLIC_SITE_URL` in Vercel.
+4. `vercel.json` schedules `/api/cron/ingest` every 15 minutes (needs a Vercel Pro plan; Hobby allows
    daily crons only).
 
 ## Project map
